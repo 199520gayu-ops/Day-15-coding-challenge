@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Grid Single Page</title>
+
+<style>
+/* ---------- COMMON ---------- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+section {
+  padding: 40px;
+}
+
+h2 {
+  text-align: center;
+}
+
+/* ---------- LANDING PAGE ---------- */
+.landing {
+  display: grid;
+  grid-template-rows: 70px 1fr 200px 60px;
+  height: 100vh;
+}
+
+header, footer {
+  background: #110101;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+.hero button {
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #007bff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background: #f1f1f1;
+  transform: scale(1.05);
+}
+
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.feature {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ---------- PRODUCT GRID ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.product-img {
+  height: 160px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+}
+
+button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ---------- BLOG GRID ---------- */
+.blog-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+}
+
+.blog-post {
+  background: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.sidebar {
+  background: #ddd;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+  .blog-layout {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING PAGE -->
+<div class="landing">
+  <header><h1>My Website</h1></header>
+  <div class="hero">
+  <div>
+    <h2>Welcome to Our Store</h2>
+    <p>Shop smarter. Faster. Better.</p>
+    <button>Shop Now</button>
+  </div>
+</div>
+
+
+  <div class="features">
+  <div class="feature">
+    <div class="feature-icon">🚚</div>
+    <h3>Fast Delivery</h3>
+    <p>Quick and safe doorstep delivery</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">⭐</div>
+    <h3>Best Quality</h3>
+    <p>Premium products guaranteed</p>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">📞</div>
+    <h3>24/7 Support</h3>
+    <p>Always here to help you</p>
+  </div>
+</div>
+
+
+  
+</div>
+
+<!-- PRODUCT GRID -->
+<section>
+  <h2>Ecommerce Product Grid</h2>
+  <div class="product-grid">
+    <div class="product-card">
+  <div class="product-img">🛒</div>
+  <h3>Product 1</h3>
+  <p class="price">₹999</p>
+  <button>Add to Cart</button>
+</div>
+
+    <div class="product-card">
+      <div class="product-img">📞</div>
+      <h3>Product 2</h3>
+      <p class="price">₹1499</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">⭐</div>
+      <h3>Product 3</h3>
+      <p class="price">₹1999</p>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG GRID -->
+<section>
+  <h2>Blog Page Layout</h2>
+  <div class="blog-layout">
+    <div>
+      <div class="blog-post">
+        <h3>Blog Post One</h3>
+        <p>Sample blog content displayed here.</p>
+      </div>
+
+      <div class="blog-post">
+        <h3>Blog Post Two</h3>
+        <p>Another article using CSS Grid.</p>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <h4>Categories</h4>
+      <p>HTML</p>
+      <p>CSS</p>
+      <p>JavaScript</p>
+    </div>
+    
+  </div>
+  
+</section>
+<footer>© 2026 My Company</footer>
+</body>
+</html>
+
+
+
